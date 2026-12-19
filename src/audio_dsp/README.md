@@ -6,7 +6,10 @@
 - [x] Implemented 7-byte BFSK frame (`1010` preamble + `0xAA` sync + amount + `seq_payer` + `R_merchant` + `CRC-8`).
 - [x] Added Tier 1 (`18.5 / 19.5 kHz`) and Tier 2 (`3.2 / 4.0 kHz`) frequency band selector.
 
+- [x] Built [`log_evidence.py`](log_evidence.py) — Stage 2 Serial/log parser that exports `EVIDENCE_CSV` lines into `docs/evidence_results.csv` and prints Success %, CRC-8 %, Replay count, and Avg Decode ms.
+
 ## What Is To Be Done
+- [ ] Run `python src/audio_dsp/log_evidence.py --port COMx --label "5cm_quiet"` during bench testing to capture real Stage 2 Evidence CSVs.
 - [ ] Test audio playback volume & speaker response on Android smartphones and ₹1,000 keypad feature phones.
 - [ ] Capture bit-error-rate (BER) logs at `5 cm`, `15 cm`, and `30 cm` under quiet (~40 dB) vs. mandi noise (~75 dB).
 
