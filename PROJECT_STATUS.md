@@ -34,7 +34,7 @@
 - [x] **Raj:** Implement `R_merchant` challenge lock + spent-sequence ring buffer + NVS monotonic counter (`src/firmware/dhvanipay_pos.ino`).
 - [x] **Laksh:** Implement ESP32 Core 0 peripheral drivers (16×2 I2C LCD menus, 4×4 Keypad amount/PIN, R307 `<1s` UART match, `GPIO 25` DAC/LEDs) + `#` Wi-Fi SHA-256 Merkle sync (`src/firmware/dhvanipay_pos.ino`).
 - [x] **Laksh (with Raj):** Build `src/sync_server/bank_sync_server.py` (Merkle proof verifier + live merchant balance & double-spend alert web UI — tested via `test_sync_flow.py`).
-- [ ] **Laksh (+ Raj):** Compile final 6–10 slide Stage 2 Evidence PDF using hardware photos, CSV tables, and serial logs.
+- [ ] **Laksh (+ Raj):** Compile final 6–10 slide Stage 2 Evidence PDF & 3–5 min video using [`docs/STAGE2_SUBMISSION_PDF_GUIDE.md`](docs/STAGE2_SUBMISSION_PDF_GUIDE.md), hardware photos, and `docs/evidence_results.csv`.
 
 ### Hardware Track — Nakul & Soumik
 - [ ] **Nakul:** Procure ₹1,929 BOM components and verify headers/cables (ESP32, R307, I2C LCD, MAX9814, Keypad, LEDs, Buzzer).
