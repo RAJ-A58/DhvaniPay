@@ -24,7 +24,7 @@
 <body>
   <div class="app">
     <span class="badge">OFFLINE e₹ WALLET · ZERO INTERNET</span>
-    <h1>DhvaniPay Audio Sender</h1>
+    <h1>DhvaniPay Audio Sender <small style="font-size:12px;opacity:.6">v2</small></h1>
     <p class="sub">Works in Airplane Mode. Generates BFSK + CRC-8 acoustic token.</p>
 
     <div class="balance-card">
@@ -94,7 +94,9 @@
       osc.connect(gain);
       gain.connect(ctx.destination);
 
-      const start = ctx.currentTime + 0.03;
+      // Wait until the phone's audio output is really running before scheduling the tones.
+      if (ctx.state !== "running") await ctx.resume();
+      const start = ctx.currentTime + 0.15;
       let t = start;
       // 4-bit preamble (1010)
       const bits = [1, 0, 1, 0];
@@ -112,11 +114,19 @@
       osc.start(start);
       osc.stop(t + 0.02);
 
+      // Close the audio only after the last tone has actually played. (Closing on a fixed
+      // wall-clock timer cut off the last 10-12 bits when the phone was slow to start audio.)
       return new Promise(resolve => {
-        setTimeout(() => {
-          ctx.close();
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          const lagMs = 1000 * ((ctx.outputLatency || 0) + (ctx.baseLatency || 0));
+          setTimeout(() => ctx.close(), 300 + lagMs);
           resolve(bits.length * bitDuration);
-        }, (bits.length * bitDuration + 0.1) * 1000);
+        };
+        osc.onended = finish;
+        setTimeout(finish, (bits.length * bitDuration + 3) * 1000); // safety net only
       });
     }
 

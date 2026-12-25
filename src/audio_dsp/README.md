@@ -2,7 +2,7 @@
 **Owner (Hardware Acoustic Testing):** Soumik Das (Software base already built)
 
 ## What Has Been Done
-- [x] Built [`dhvanipay_phone_sender.html`](dhvanipay_phone_sender.html) — zero-install offline Web Audio API sender that works in Airplane Mode.
+- [x] Built & upgraded [`dhvanipay_phone_sender.html`](dhvanipay_phone_sender.html) (**v2**) — zero-install offline Web Audio API sender that works in Airplane Mode (awaits `AudioContext.resume()`, `+0.15s` lead-in, and closes on `osc.onended` + output latency so trailing bits are never cut off).
 - [x] Implemented 7-byte BFSK frame (`1010` preamble + `0xAA` sync + amount + `seq_payer` + `R_merchant` + `CRC-8`).
 - [x] Added Tier 1 (`18.5 / 19.5 kHz`) and Tier 2 (`3.2 / 4.0 kHz`) frequency band selector.
 

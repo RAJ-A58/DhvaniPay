@@ -20,7 +20,8 @@
 - [x] **Architecture Finalized (Fail-Proof v2):** Dual-band acoustic protocol, 3-layer double-spend defense, torn-write-proof NVS ledger, and hybrid R307/PIN auth.
 - [x] **Repository Cleaned:** Focused 100% on DhvaniPay prototype (`docs/` and `src/`).
 - [x] **Hardware Wiring Guide:** Conflict-free ESP32 38-pin GPIO map written (`docs/STAGE2_HARDWARE_AND_BUILD_GUIDE.md`).
-- [x] **Module A Built:** Offline Airplane-Mode BFSK + CRC-8 phone sender (`src/audio_dsp/dhvanipay_phone_sender.html`) + Stage 2 Evidence CSV logger (`src/audio_dsp/log_evidence.py`).
+- [x] **Module A Upgraded (v2):** Offline Airplane-Mode BFSK + CRC-8 phone sender (`src/audio_dsp/dhvanipay_phone_sender.html`, fixed `osc.onended` & `ctx.resume()` tail-bit cutoff) + Stage 2 Evidence CSV logger (`src/audio_dsp/log_evidence.py`).
+- [x] **Hardware Bench Decoder Added (`mic_test.ino` v2):** `88.2 kHz` ADC continuous DMA + 8-hop/bit quadrature decoder (`src/firmware/mic_test/mic_test.ino`, compiled 0 errors, 23% flash).
 - [x] **Module E Built & Verified:** Local Bank Merkle Batch Sync server & fraud monitor (`src/sync_server/bank_sync_server.py`, all 3 automated tests passing).
 - [x] **ESP32 Pinout Updated (`8aada90`):** Laksh updated `GPIO 25` (DAC sine-wave output) & `GPIO 18` (Keypad `C1`).
 - [x] **Module B/C/D Firmware Written & Compile-Verified:** Dual-core ESP32 receiver firmware (`src/firmware/dhvanipay_pos/dhvanipay_pos.ino`) with full NVS receipt/replay persistence, `'D'`-key R307 enrollment, energy-triggered Goertzel alignment, and `[EVIDENCE_CSV]` Serial logging — compiled with 0 errors (`esp32:esp32:esp32`, 86% flash, 17% RAM).
